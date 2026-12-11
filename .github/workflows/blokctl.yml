@@ -1,0 +1,36 @@
+name: Update blokctl
+
+# Keeps Formula/blokctl.rb on the newest well-prado/blok release that ships blokctl.
+# Pushing to this repo needs only its own token, so the blok repo needs no secret.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (empty = newest)
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate the formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: sh scripts/update-blokctl.sh ${TAG:+"$TAG"}
+      - name: Commit if it changed
+        run: |
+          git add Formula/blokctl.rb
+          git diff --cached --quiet && { echo "blokctl formula already current"; exit 0; }
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/blokctl.rb)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update blokctl formula to $version"
+          git push
