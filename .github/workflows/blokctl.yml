@@ -2,6 +2,8 @@ name: Update blokctl
 
 # Keeps Formula/blokctl.rb on the newest well-prado/blok release that ships blokctl.
 # Pushing to this repo needs only its own token, so the blok repo needs no secret.
+# shortcut: GitHub pauses this schedule after 60 days without commits here; re-enable it in
+# Actions, or have the blok release dispatch it with a token, once that gets in the way.
 on:
   schedule:
     - cron: "17 */6 * * *"
@@ -18,6 +20,8 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - name: Regenerate the formula
@@ -26,11 +30,28 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: sh scripts/update-blokctl.sh ${TAG:+"$TAG"}
       - name: Commit if it changed
+        id: commit
         run: |
           git add Formula/blokctl.rb
           git diff --cached --quiet && { echo "blokctl formula already current"; exit 0; }
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/blokctl.rb)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update blokctl formula to $version"
           git push
+
+  # Installs the pushed formula the way users do, on macOS (Linux is covered by the same formula).
+  test:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - name: brew install well-prado/tap/blokctl
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew install well-prado/tap/blokctl
+          blokctl --version
+          brew test well-prado/tap/blokctl
