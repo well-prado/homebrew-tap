@@ -2,28 +2,28 @@
 class Blokctl < Formula
   desc "BLOK 3: backend workflows in JSON, nodes in 13 languages, durable runs"
   homepage "https://github.com/well-prado/blok"
-  version "3.0.0-beta.1"
+  version "3.0.0-beta.2"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.1/blokctl-aarch64-apple-darwin"
-      sha256 "f1e5c476f7153af05595e2e2d0472c5dd9a11892000e084e351aaded4d6f7074"
+      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.2/blokctl-aarch64-apple-darwin"
+      sha256 "7dc844a8e70c60c196aab0e9902eaab48cdaed1cc7ff1d1950f4a15c311e859f"
     end
     on_intel do
-      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.1/blokctl-x86_64-apple-darwin"
-      sha256 "e70c19c03eaaade93164bfe6eea9a068cd404101fd9dc922a9adf30174615dd3"
+      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.2/blokctl-x86_64-apple-darwin"
+      sha256 "b341ba15ec8b8e68451ba5bb52f2e29fccc1d6b4084faa607763392e7470badc"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.1/blokctl-aarch64-unknown-linux-gnu"
-      sha256 "85908550372cf8f2b6acdde4df38e744688b0ce7817ccebb660241f3aff1ced6"
+      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.2/blokctl-aarch64-unknown-linux-gnu"
+      sha256 "ac623d73b532088a9ffcb61f043500dd67b7347cae447a85ad9faea2979fa838"
     end
     on_intel do
-      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.1/blokctl-x86_64-unknown-linux-gnu"
-      sha256 "5e92120b83bd5489b481783c95c54602968c3c6fdc0aee727a2d6c1c0c4e77f2"
+      url "https://github.com/well-prado/blok/releases/download/v3.0.0-beta.2/blokctl-x86_64-unknown-linux-gnu"
+      sha256 "787312a9459d9f9aaff9d70fe9878f8227a6816b4d5f1ebff2e47e9fc596a8f9"
     end
   end
 
